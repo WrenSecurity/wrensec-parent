@@ -13,7 +13,7 @@
     information: "Portions copyright [year] [name of copyright owner]".
 
     Copyright 2011-2016 ForgeRock AS.
-    Portions Copyright 2017-2021 Wren Security.
+    Portions Copyright 2017-2026 Wren Security.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -146,6 +146,9 @@
         <!-- clirr-maven-plugin -->
         <clirrPluginVersion>2.8</clirrPluginVersion>
 
+        <!-- cyclonedx-maven-plugin https://cyclonedx.github.io/cyclonedx-maven-plugin/ -->
+        <cyclonedxPluginVersion>2.9.3</cyclonedxPluginVersion>
+
         <!--  maven-project-info-reports-plugin -->
         <infoReportsPluginVersion>3.9.0</infoReportsPluginVersion>
 
@@ -264,6 +267,12 @@
                 Set explicit versions of all plugins used during the build (ordered alphabetically)
             -->
             <plugins>
+                <plugin>
+                    <groupId>org.cyclonedx</groupId>
+                    <artifactId>cyclonedx-maven-plugin</artifactId>
+                    <version>${cyclonedxPluginVersion}</version>
+                </plugin>
+
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
@@ -1045,6 +1054,31 @@
                                 <goals>
                                     <goal>jar</goal>
                                 </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!--
+                        Publish CycloneDX SBOMs when releasing: an aggregate SBOM of the whole build attached
+                        to the root project and a module-only SBOM attached to every other deployed module
+                    -->
+                    <plugin>
+                        <groupId>org.cyclonedx</groupId>
+                        <artifactId>cyclonedx-maven-plugin</artifactId>
+
+                        <executions>
+                            <execution>
+                                <id>attach-sboms</id>
+                                <phase>package</phase>
+
+                                <goals>
+                                    <goal>makeAggregateBom</goal>
+                                </goals>
+
+                                <configuration>
+                                    <outputFormat>json</outputFormat>
+                                    <outputName>${project.artifactId}-${project.version}-cdx</outputName>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
