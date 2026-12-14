@@ -239,7 +239,7 @@
         <pgpVerifyPluginVersion>1.19.1</pgpVerifyPluginVersion>
         <pgpVerifySnapshots>false</pgpVerifySnapshots>
         <pgpVerifyKeysFile>/wrensec-trusted-keys.list</pgpVerifyKeysFile>
-        <pgpVerifyKeysVersion>1.9.0</pgpVerifyKeysVersion>
+        <pgpVerifyKeysVersion>1.9.24</pgpVerifyKeysVersion>
 
         <!-- maven-pmd-plugin -->
         <pmdPluginVersion>3.27.0</pmdPluginVersion>
